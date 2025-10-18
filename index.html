@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Alt Tab Detector</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        background-color: #d4ffd4; /* light green */
+        color: #006400; /* dark green */
+      }
+      .status {
+        font-size: 2em;
+        margin-bottom: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 1em;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        background-color: #006400;
+        color: white;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background-color: #228b22;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Alt Tab Detector</h1>
+    <p class="status" id="status">🟢 Page is active</p>
+    <button id="resetButton" style="display: none">Reset</button>
+
+    <script>
+      const status = document.getElementById("status");
+      const resetButton = document.getElementById("resetButton");
+      let detected = false;
+
+      function setActive() {
+        if (!detected) {
+          document.body.style.backgroundColor = "#d4ffd4"; // light green
+          document.body.style.color = "#006400"; // dark green
+          status.textContent = "🟢 Page is active";
+        }
+      }
+
+      function setDetected() {
+        if (!detected) {
+          detected = true;
+          document.body.style.backgroundColor = "#ffd4d4"; // light red
+          document.body.style.color = "#8b0000"; // dark red
+          status.textContent = "🔴 Alt+Tab detected ";
+          resetButton.style.display = "inline-block";
+        }
+      }
+
+      // Reset button
+      resetButton.addEventListener("click", () => {
+        detected = false;
+        setActive();
+        resetButton.style.display = "none";
+      });
+
+      // Blur/visibilitychange to detect Alt+Tab or switching tabs
+      window.addEventListener("blur", setDetected);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) setDetected();
+      });
+    </script>
+  </body>
+</html>
