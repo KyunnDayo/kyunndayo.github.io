@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Alt Tab Detector</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        background-color: #d4ffd4; /* light green */
+        color: #006400; /* dark green */
+      }
+      .status {
+        font-size: 2em;
+        margin-bottom: 30px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #006400;
+        color: white;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background-color: #228b22;
+      }
+      button:disabled {
+        background-color: #ccc;
+        color: #666;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Alt Tab Detector</h1>
+    <p class="status" id="status">🟢 Waiting for Alt+Tab...</p>
+    <button id="resetButton" disabled>Reset</button>
+
+    <script>
+      const status = document.getElementById("status");
+      const resetButton = document.getElementById("resetButton");
+      let detected = false;
+
+      function setDetected() {
+        if (!detected) {
+          detected = true;
+          document.body.style.backgroundColor = "#ffd4d4"; // light red
+          document.body.style.color = "#8b0000"; // dark red
+          status.textContent = "🔴 Alt+Tab detected!";
+          resetButton.disabled = false;
+          console.log("Alt+Tab or tab switch detected!");
+        }
+      }
+
+      function resetPage() {
+        detected = false;
+        document.body.style.backgroundColor = "#d4ffd4"; // light green
+        document.body.style.color = "#006400"; // dark green
+        status.textContent = "🟢 Waiting for Alt+Tab...";
+        resetButton.disabled = true;
+        console.log("Page reset to initial state.");
+      }
+
+      // Detect losing focus (Alt+Tab or window switch)
+      window.addEventListener("blur", setDetected);
+
+      // Detect tab visibility change (tab switch or minimize)
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          setDetected();
+        }
+      });
+
+      // Handle reset button click
+      resetButton.addEventListener("click", resetPage);
+    </script>
+  </body>
+</html>
